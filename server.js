@@ -10,6 +10,14 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "1mb" }));
 
+// Обслуговування статичних файлів
+app.use(express.static('.'));
+
+// Маршрут для головної сторінки
+app.get('/', (req, res) => {
+  res.sendFile(__dirname + '/index.html');
+});
+
 // === Вставте сюди свій ключ ===
 const API_KEY = "AIzaSyDh-wxUUl1-fktdTQMB8h1XS63afcXu6oc";
 
